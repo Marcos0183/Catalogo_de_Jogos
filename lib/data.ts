@@ -15,6 +15,8 @@ export interface Game {
   price: string;
   isFree: boolean;
   coverGradient: string;
+  backgroundImage?: string | null;
+  released?: string | null;
 }
 
 export const FEATURED_GAME: FeaturedGame = {
