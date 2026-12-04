@@ -4,7 +4,6 @@ const RAWG_BASE_URL = "https://api.rawg.io/api/games";
 const DEFAULT_RAWG_KEY = "e25dcebce88948d09a2c10085c634475";
 
 export const DEFAULT_PAGE_SIZE = 12;
-
 const CATEGORY_GENRE_MAP: Record<string, string> = {
   RPG: "role-playing-games-rpg",
   Ação: "action",

@@ -1,11 +1,26 @@
 "use client";
 
+import { useState } from "react";
+
 interface NavbarProps {
-  searchQuery: string;
-  onSearchChange: (value: string) => void;
+  searchQuery?: string;
+  onSearchChange?: (value: string) => void;
 }
 
 export function Navbar({ searchQuery, onSearchChange }: NavbarProps) {
+  const [localSearch, setLocalSearch] = useState("");
+  const isControlled =
+    searchQuery !== undefined && onSearchChange !== undefined;
+  const inputValue = isControlled ? searchQuery : localSearch;
+
+  const handleInputChange = (value: string) => {
+    if (isControlled) {
+      onSearchChange(value);
+      return;
+    }
+    setLocalSearch(value);
+  };
+
   return (
     <header className="navbar">
       <div className="container navbar-content">
@@ -35,8 +50,8 @@ export function Navbar({ searchQuery, onSearchChange }: NavbarProps) {
             type="text"
             className="search-box"
             placeholder="Buscar jogos..."
-            value={searchQuery}
-            onChange={(e) => onSearchChange(e.target.value)}
+            value={inputValue}
+            onChange={(e) => handleInputChange(e.target.value)}
             aria-label="Buscar jogos"
           />
           <button type="button" className="btn btn-primary">

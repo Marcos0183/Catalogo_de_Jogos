@@ -32,8 +32,6 @@ export function CatalogPage({
   initialGames = [],
 }: CatalogPageProps) {
   const [selectedCategory, setSelectedCategory] = useState("Todos");
-  const [searchQuery, setSearchQuery] = useState("");
-  const [debouncedSearch, setDebouncedSearch] = useState("");
 
   const [games, setGames] = useState<Game[]>(initialGames);
   const [nextPage, setNextPage] = useState<number | null>(
@@ -49,30 +47,20 @@ export function CatalogPage({
 
   const sentinelRef = useRef<HTMLDivElement | null>(null);
   const isFetchingMoreRef = useRef(false);
-  const skipFirstFilterEffectRef = useRef(initialGames.length > 0);
+  const skipFirstCategoryEffectRef = useRef(initialGames.length > 0);
 
-  // Debounce da busca para evitar chamadas excessivas à API RAWG
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setDebouncedSearch(searchQuery.trim());
-    }, 350);
-
-    return () => clearTimeout(timer);
-  }, [searchQuery]);
-
-  // Carregamento inicial e recarregamento quando categoria ou busca mudam
+  // Carregamento inicial e recarregamento quando a categoria muda
   useEffect(() => {
     if (
-      skipFirstFilterEffectRef.current &&
+      skipFirstCategoryEffectRef.current &&
       selectedCategory === "Todos" &&
-      debouncedSearch === "" &&
       reloadKey === 0
     ) {
-      skipFirstFilterEffectRef.current = false;
+      skipFirstCategoryEffectRef.current = false;
       return;
     }
 
-    skipFirstFilterEffectRef.current = false;
+    skipFirstCategoryEffectRef.current = false;
 
     const controller = new AbortController();
 
@@ -86,7 +74,6 @@ export function CatalogPage({
           page: 1,
           pageSize: DEFAULT_PAGE_SIZE,
           category: selectedCategory,
-          search: debouncedSearch,
           signal: controller.signal,
         });
 
@@ -114,7 +101,7 @@ export function CatalogPage({
     loadFirstPage();
 
     return () => controller.abort();
-  }, [selectedCategory, debouncedSearch, reloadKey]);
+  }, [selectedCategory, reloadKey]);
 
   // Carrega a próxima página para a rolagem infinita
   const loadMoreGames = useCallback(async () => {
@@ -136,7 +123,6 @@ export function CatalogPage({
         page: nextPage,
         pageSize: DEFAULT_PAGE_SIZE,
         category: selectedCategory,
-        search: debouncedSearch,
       });
 
       setGames((prev) => mergeUniqueGames(prev, result.games));
@@ -152,13 +138,7 @@ export function CatalogPage({
       isFetchingMoreRef.current = false;
       setIsLoadingMore(false);
     }
-  }, [
-    nextPage,
-    isInitialLoading,
-    isLoadingMore,
-    selectedCategory,
-    debouncedSearch,
-  ]);
+  }, [nextPage, isInitialLoading, isLoadingMore, selectedCategory]);
 
   // Observa o sentinela no fim da grade para disparar a rolagem infinita
   useEffect(() => {
@@ -184,15 +164,9 @@ export function CatalogPage({
     return () => observer.disconnect();
   }, [loadMoreGames, nextPage, isInitialLoading]);
 
-  const handleResetFilters = () => {
-    setSelectedCategory("Todos");
-    setSearchQuery("");
-    setDebouncedSearch("");
-  };
-
   return (
     <div className="min-h-screen flex flex-col">
-      <Navbar searchQuery={searchQuery} onSearchChange={setSearchQuery} />
+      <Navbar />
 
       <main className="flex-1">
         <HeroBanner game={featuredGame} />
@@ -241,13 +215,13 @@ export function CatalogPage({
             </div>
           ) : games.length === 0 ? (
             <div className="empty-state">
-              <p>Nenhum jogo encontrado para os filtros atuais.</p>
+              <p>Nenhum jogo encontrado nesta categoria.</p>
               <button
                 type="button"
                 className="btn btn-primary"
-                onClick={handleResetFilters}
+                onClick={() => setSelectedCategory("Todos")}
               >
-                Limpar filtros
+                Ver todos os jogos
               </button>
             </div>
           ) : (
