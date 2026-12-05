@@ -1,62 +1,44 @@
-"use client";
+import Link from "next/link";
 
-import { useState } from "react";
-
-interface NavbarProps {
-  searchQuery?: string;
-  onSearchChange?: (value: string) => void;
-}
-
-export function Navbar({ searchQuery, onSearchChange }: NavbarProps) {
-  const [localSearch, setLocalSearch] = useState("");
-  const isControlled =
-    searchQuery !== undefined && onSearchChange !== undefined;
-  const inputValue = isControlled ? searchQuery : localSearch;
-
-  const handleInputChange = (value: string) => {
-    if (isControlled) {
-      onSearchChange(value);
-      return;
-    }
-    setLocalSearch(value);
-  };
-
+export function Navbar() {
   return (
     <header className="navbar">
       <div className="container navbar-content">
-        <a href="#inicio" className="logo">
+        <Link href="/" className="logo">
           NEXUS<span>PLAY</span>
-        </a>
+        </Link>
 
         <ul className="nav-links">
           <li>
-            <a href="#inicio" className="active">
+            <Link href="/">
               Início
-            </a>
-          </li>
-          <li>
-            <a href="#catalogo">Catálogo</a>
-          </li>
-          <li>
-            <a href="#lancamentos">Lançamentos</a>
-          </li>
-          <li>
-            <a href="#ofertas">Ofertas</a>
+            </Link>
+            <li>
+              <Link href="/buscar">
+                Buscar
+              </Link>
+            </li>
+            <li>
+              <Link href="/gerenciar">
+                Gerenciar
+              </Link>
+            </li>
           </li>
         </ul>
 
         <div className="nav-actions">
-          <input
-            type="text"
-            className="search-box"
-            placeholder="Buscar jogos..."
-            value={inputValue}
-            onChange={(e) => handleInputChange(e.target.value)}
-            aria-label="Buscar jogos"
-          />
-          <button type="button" className="btn btn-primary">
+          <form action="/buscar" method="GET">
+            <input
+              type="text"
+              name="q"
+              className="search-box"
+              placeholder="Buscar jogos..."
+              aria-label="Buscar jogos"
+            />
+          </form>
+          <Link href="/login" className="btn btn-primary">
             Entrar
-          </button>
+          </Link>
         </div>
       </div>
     </header>

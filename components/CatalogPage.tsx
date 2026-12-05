@@ -8,11 +8,9 @@ import {
   type Game,
 } from "@/lib/data";
 import { DEFAULT_PAGE_SIZE, fetchGames } from "@/lib/rawg";
-import { Navbar } from "./Navbar";
 import { HeroBanner } from "./HeroBanner";
 import { CategoryBar } from "./CategoryBar";
 import { GameCard } from "./GameCard";
-import { Footer } from "./Footer";
 
 interface CatalogPageProps {
   featuredGame?: FeaturedGame;
@@ -165,107 +163,101 @@ export function CatalogPage({
   }, [loadMoreGames, nextPage, isInitialLoading]);
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <Navbar />
+    <>
+      <HeroBanner game={featuredGame} />
+      <CategoryBar
+        categories={categories}
+        selectedCategory={selectedCategory}
+        onSelectCategory={setSelectedCategory}
+      />
 
-      <main className="flex-1">
-        <HeroBanner game={featuredGame} />
-        <CategoryBar
-          categories={categories}
-          selectedCategory={selectedCategory}
-          onSelectCategory={setSelectedCategory}
-        />
+      <section id="catalogo" className="container">
+        <div className="section-header">
+          <h2>Catálogo em Destaque</h2>
+          <span>
+            {isInitialLoading
+              ? "Carregando catálogo..."
+              : totalCount !== null
+                ? `Exibindo ${games.length} de ${totalCount.toLocaleString("pt-BR")} títulos`
+                : `Exibindo ${games.length} ${games.length === 1 ? "título" : "títulos"}`}
+          </span>
+        </div>
 
-        <section id="catalogo" className="container">
-          <div className="section-header">
-            <h2>Catálogo em Destaque</h2>
-            <span>
-              {isInitialLoading
-                ? "Carregando catálogo..."
-                : totalCount !== null
-                  ? `Exibindo ${games.length} de ${totalCount.toLocaleString("pt-BR")} títulos`
-                  : `Exibindo ${games.length} ${games.length === 1 ? "título" : "títulos"}`}
-            </span>
+        {errorMessage && (
+          <div className="error-banner" role="alert">
+            <p>{errorMessage}</p>
+            <button
+              type="button"
+              className="btn btn-outline"
+              onClick={() => {
+                if (games.length === 0) {
+                  setReloadKey((prev) => prev + 1);
+                } else {
+                  void loadMoreGames();
+                }
+              }}
+            >
+              Tentar novamente
+            </button>
           </div>
+        )}
 
-          {errorMessage && (
-            <div className="error-banner" role="alert">
-              <p>{errorMessage}</p>
+        {isInitialLoading ? (
+          <div className="games-grid" aria-busy="true">
+            {Array.from({ length: 8 }).map((_, index) => (
+              <div key={index} className="skeleton-card" />
+            ))}
+          </div>
+        ) : games.length === 0 ? (
+          <div className="empty-state">
+            <p>Nenhum jogo encontrado nesta categoria.</p>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => setSelectedCategory("Todos")}
+            >
+              Ver todos os jogos
+            </button>
+          </div>
+        ) : (
+          <div className="games-grid">
+            {games.map((game) => (
+              <GameCard key={game.id} game={game} />
+            ))}
+          </div>
+        )}
+
+        <div ref={sentinelRef} className="load-more-sentinel">
+          {isLoadingMore && (
+            <div className="catalog-status" role="status" aria-live="polite">
+              <span className="loading-spinner" aria-hidden="true" />
+              <span>Carregando mais jogos...</span>
+            </div>
+          )}
+
+          {!isInitialLoading &&
+            !isLoadingMore &&
+            nextPage !== null &&
+            games.length > 0 && (
               <button
                 type="button"
                 className="btn btn-outline"
-                onClick={() => {
-                  if (games.length === 0) {
-                    setReloadKey((prev) => prev + 1);
-                  } else {
-                    void loadMoreGames();
-                  }
-                }}
+                onClick={() => void loadMoreGames()}
               >
-                Tentar novamente
+                Carregar mais jogos
               </button>
-            </div>
-          )}
-
-          {isInitialLoading ? (
-            <div className="games-grid" aria-busy="true">
-              {Array.from({ length: 8 }).map((_, index) => (
-                <div key={index} className="skeleton-card" />
-              ))}
-            </div>
-          ) : games.length === 0 ? (
-            <div className="empty-state">
-              <p>Nenhum jogo encontrado nesta categoria.</p>
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={() => setSelectedCategory("Todos")}
-              >
-                Ver todos os jogos
-              </button>
-            </div>
-          ) : (
-            <div className="games-grid">
-              {games.map((game) => (
-                <GameCard key={game.id} game={game} />
-              ))}
-            </div>
-          )}
-
-          <div ref={sentinelRef} className="load-more-sentinel">
-            {isLoadingMore && (
-              <div className="catalog-status" role="status" aria-live="polite">
-                <span className="loading-spinner" aria-hidden="true" />
-                <span>Carregando mais jogos...</span>
-              </div>
             )}
 
-            {!isInitialLoading &&
-              !isLoadingMore &&
-              nextPage !== null &&
-              games.length > 0 && (
-                <button
-                  type="button"
-                  className="btn btn-outline"
-                  onClick={() => void loadMoreGames()}
-                >
-                  Carregar mais jogos
-                </button>
-              )}
-
-            {!isInitialLoading &&
-              !isLoadingMore &&
-              nextPage === null &&
-              games.length > 0 && (
-                <p className="catalog-end">
-                  Você chegou ao fim do catálogo.
-                </p>
-              )}
-          </div>
-        </section>
-      </main>
-
-      <Footer />
-    </div>
+          {!isInitialLoading &&
+            !isLoadingMore &&
+            nextPage === null &&
+            games.length > 0 && (
+              <p className="catalog-end">
+                Você chegou ao fim do catálogo.
+              </p>
+            )}
+        </div>
+      </section>
+    </>
   );
 }
