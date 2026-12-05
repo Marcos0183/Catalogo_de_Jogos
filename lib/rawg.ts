@@ -1,7 +1,7 @@
+import { applyOwnerStack } from "next/dist/server/dynamic-rendering-utils";
 import type { Game } from "./data";
 
 const RAWG_BASE_URL = "https://api.rawg.io/api/games";
-const DEFAULT_RAWG_KEY = "e25dcebce88948d09a2c10085c634475";
 
 export const DEFAULT_PAGE_SIZE = 12;
 const CATEGORY_GENRE_MAP: Record<string, string> = {
@@ -172,8 +172,12 @@ export async function fetchRawgGames({
   search = "",
   signal,
 }: FetchGamesParams = {}): Promise<FetchGamesResult> {
-  const apiKey = process.env.RAWG_CLIENT_ID || DEFAULT_RAWG_KEY;
+  const apiKey = process.env.RAWG_CLIENT_ID;
+  if(!apiKey) {
+    throw new Error("Variável RAWG_CLIENT_ID não configurada no .env.local");
+  }
   const url = new URL(RAWG_BASE_URL);
+
 
   url.searchParams.set("key", apiKey);
   url.searchParams.set("page", String(page));
