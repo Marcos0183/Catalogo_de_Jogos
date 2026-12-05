@@ -244,3 +244,71 @@ export async function fetchGames({
 
   return response.json();
 }
+
+export const CATEGORY_SLUGS: Record<string, string> = {
+  rpg: "RPG",
+  acao: "Ação",
+  aventura: "Aventura",
+  estrategia: "Estratégia",
+  indie: "Indie",
+  corrida: "Corrida",
+};
+
+export interface GameDetails {
+  id: number;
+  title: string;
+  description: string;
+  genre: string;
+  platforms: string[];
+  rating: string;
+  metacritic: number | null;
+  released: string | null;
+  backgroundImage: string | null;
+  website: string | null;
+  developers: string[];
+}
+
+interface RawgGameDetailResponse extends RawgGame {
+  description_raw?: string;
+  website?: string | null;
+  developers?: { id: number; name: string }[];
+}
+
+export async function fetchRawgGameById(
+  id: string | number
+): Promise<GameDetails | null> {
+  const apiKey = process.env.RAWG_CLIENT_ID;
+  if (!apiKey) {
+    throw new Error("Variável RAWG_CLIENT_ID não configurada no .env.local");
+  }
+
+  const response = await fetch(
+    `${RAWG_BASE_URL}/${encodeURIComponent(String(id))}?key=${apiKey}`,
+    { next: { revalidate: 3600 } }
+  );
+
+  if (response.status === 404) {
+    return null;
+  }
+
+  if (!response.ok) {
+    throw new Error(`Erro ao carregar detalhes do jogo (${response.status})`);
+  }
+
+  const rawg: RawgGameDetailResponse = await response.json();
+  const base = mapRawgGameToGame(rawg);
+
+  return {
+    id: base.id,
+    title: base.title,
+    description: rawg.description_raw?.trim() || "Sem descrição disponível.",
+    genre: base.genre,
+    platforms: base.platforms,
+    rating: base.rating,
+    metacritic: rawg.metacritic,
+    released: rawg.released,
+    backgroundImage: rawg.background_image,
+    website: rawg.website ?? null,
+    developers: (rawg.developers ?? []).map((dev) => dev.name),
+  };
+}
