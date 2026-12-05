@@ -5,10 +5,6 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "images.igbd.com",
-      },
-      {
-        protocol: "https",
         hostname: "media.rawg.io",
       },
     ],
