@@ -15,10 +15,17 @@ create table if not exists public.wishlist_games (
   is_free boolean not null default false,
   cover_gradient text not null default 'linear-gradient(135deg, #312e81, #701a75)',
   background_image text,
-  status text not null default 'Quero jogar' check (status in ('Quero jogar', 'Jogando', 'Zerado')),
+  status text not null default 'Quero jogar' constraint wishlist_games_status_check check (status in ('Quero jogar', 'Jogando', 'Zerado', 'Platinado')),
   added_at timestamptz not null default now(),
   constraint wishlist_games_user_game_unique unique (user_id, game_id)
 );
+
+alter table public.wishlist_games
+  drop constraint if exists wishlist_games_status_check;
+
+alter table public.wishlist_games
+  add constraint wishlist_games_status_check
+  check (status in ('Quero jogar', 'Jogando', 'Zerado', 'Platinado'));
 
 alter table public.wishlist_games enable row level security;
 

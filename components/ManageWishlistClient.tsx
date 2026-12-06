@@ -86,7 +86,7 @@ export function ManageWishlistClient({
             </p>
           </div>
 
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <div className="rounded-lg border border-zinc-800/80 bg-zinc-900/40 px-4 py-3">
               <span className="block font-mono text-xl font-semibold text-zinc-100">
                 {String(items.length).padStart(2, "0")}
@@ -109,6 +109,14 @@ export function ManageWishlistClient({
               </span>
               <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
                 Zerados
+              </span>
+            </div>
+            <div className="rounded-lg border border-zinc-800/80 bg-zinc-900/40 px-4 py-3">
+              <span className="block font-mono text-xl font-semibold text-zinc-100">
+                {String(countByStatus("Platinado")).padStart(2, "0")}
+              </span>
+              <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+                Platinados
               </span>
             </div>
           </div>

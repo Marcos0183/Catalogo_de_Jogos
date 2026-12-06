@@ -1,7 +1,12 @@
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 import type { Game } from "./data";
 
-export const WISHLIST_STATUSES = ["Quero jogar", "Jogando", "Zerado"] as const;
+export const WISHLIST_STATUSES = [
+  "Quero jogar",
+  "Jogando",
+  "Zerado",
+  "Platinado",
+] as const;
 export type WishlistStatus = (typeof WISHLIST_STATUSES)[number];
 
 export interface WishlistGame {
