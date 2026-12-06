@@ -1,5 +1,5 @@
 "use client";
-
+import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
 import type { Game } from "@/lib/data";
@@ -54,9 +54,9 @@ export function GameCard({ game }: GameCardProps) {
           <span className={`price ${game.isFree ? "free" : ""}`}>
             {game.price}
           </span>
-          <button type="button" className="btn btn-outline">
+          <Link href={`/jogos/${game.id}`} className="btn btn-outline">
             Detalhes
-          </button>
+          </Link>
         </div>
       </div>
     </article>
