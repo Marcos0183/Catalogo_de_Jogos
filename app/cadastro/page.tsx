@@ -6,8 +6,8 @@ import { AuthForm } from "@/components/AuthForm";
 import { getOptionalUser, sanitizeRedirectPath } from "@/lib/auth";
 
 export const metadata: Metadata = {
-  title: "Criar Conta | NexusPlay",
-  description: "Cadastre-se no NexusPlay para salvar e organizar seus jogos.",
+  title: "Criar Conta | ACERVO",
+  description: "Cadastre-se no ACERVO para salvar e organizar seus jogos.",
 };
 
 interface CadastroPageProps {
@@ -35,12 +35,8 @@ export default function CadastroPage({ searchParams }: CadastroPageProps) {
   return (
     <Suspense
       fallback={
-        <section className="auth-section">
-          <div className="auth-card">
-            <p className="auth-subtitle">
-              Carregando formulário de cadastro...
-            </p>
-          </div>
+        <section className="flex min-h-[calc(100dvh-8rem)] items-center justify-center bg-[#09090b] px-4 py-12">
+          <div className="editorial-skeleton h-[460px] w-full max-w-md rounded-xl border border-zinc-800/80" />
         </section>
       }
     >

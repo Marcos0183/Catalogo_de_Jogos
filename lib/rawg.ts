@@ -48,12 +48,12 @@ const PLATFORM_LABELS: Record<string, string> = {
 };
 
 const COVER_GRADIENTS = [
-  "linear-gradient(135deg, #312e81, #701a75)",
-  "linear-gradient(135deg, #0369a1, #0f766e)",
-  "linear-gradient(135deg, #1e3a8a, #3b0764)",
-  "linear-gradient(135deg, #065f46, #1e293b)",
-  "linear-gradient(135deg, #991b1b, #1f2937)",
-  "linear-gradient(135deg, #92400e, #451a03)",
+  "linear-gradient(135deg, #18181b, #27272a)",
+  "linear-gradient(135deg, #141417, #26211d)",
+  "linear-gradient(135deg, #111114, #1f1c18)",
+  "linear-gradient(135deg, #16161a, #27272a)",
+  "linear-gradient(135deg, #1c1917, #292524)",
+  "linear-gradient(135deg, #121215, #231e1a)",
 ];
 
 interface RawgGenre {

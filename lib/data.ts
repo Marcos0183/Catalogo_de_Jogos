@@ -1,8 +1,14 @@
 export interface FeaturedGame {
+  id?: number;
   badge: string;
   title: string;
   description: string;
   price: string;
+  genre?: string;
+  rating?: string;
+  platforms?: string[];
+  backgroundImage?: string | null;
+  released?: string | null;
 }
 
 export interface Game {
@@ -20,11 +26,16 @@ export interface Game {
 }
 
 export const FEATURED_GAME: FeaturedGame = {
-  badge: "Destaque da Semana",
-  title: "Cyber Odyssey 2099",
+  id: 3498,
+  badge: "Edição em Foco",
+  title: "Grand Theft Auto V",
   description:
-    "Explore uma metrópole vertical movida a neon, personalize implantes cibernéticos e decida o destino das megacorporações neste RPG de mundo aberto.",
-  price: "R$ 199,90",
+    "Explore Los Santos em uma narrativa paralela de três protagonistas com mundo aberto denso, missões de assalto e trilha sonora autoral.",
+  price: "Metacritic 92",
+  genre: "Ação / Mundo Aberto",
+  rating: "4.5",
+  platforms: ["PC", "PS", "Xbox"],
+  released: "2013-09-17",
 };
 
 export const CATEGORIES: string[] = [

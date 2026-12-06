@@ -6,8 +6,8 @@ import { AuthForm } from "@/components/AuthForm";
 import { getOptionalUser, sanitizeRedirectPath } from "@/lib/auth";
 
 export const metadata: Metadata = {
-  title: "Entrar | NexusPlay",
-  description: "Acesse sua conta para gerenciar sua lista de jogos.",
+  title: "Entrar | ACERVO",
+  description: "Acesse sua conta para gerenciar sua biblioteca pessoal.",
 };
 
 interface LoginPageProps {
@@ -42,10 +42,8 @@ export default function LoginPage({ searchParams }: LoginPageProps) {
   return (
     <Suspense
       fallback={
-        <section className="auth-section">
-          <div className="auth-card">
-            <p className="auth-subtitle">Carregando formulário de acesso...</p>
-          </div>
+        <section className="flex min-h-[calc(100dvh-8rem)] items-center justify-center bg-[#09090b] px-4 py-12">
+          <div className="editorial-skeleton h-96 w-full max-w-md rounded-xl border border-zinc-800/80" />
         </section>
       }
     >

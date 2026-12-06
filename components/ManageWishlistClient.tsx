@@ -3,6 +3,13 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { motion } from "framer-motion";
+import {
+  ArrowRight,
+  GameController,
+  Star,
+  WarningCircle,
+} from "@phosphor-icons/react";
 import type { AuthUser } from "@/lib/auth";
 import {
   WISHLIST_STATUSES,
@@ -60,127 +67,203 @@ export function ManageWishlistClient({
   }
 
   return (
-    <section className="container manage-section">
-      <div className="manage-header">
-        <div>
-          <span className="auth-eyebrow">Biblioteca Pessoal</span>
-          <h1 className="manage-title">Minha Lista de Jogos</h1>
-          <p className="manage-user-meta">
-            Conectado como <strong>{user.name}</strong> ({user.email})
-          </p>
-        </div>
-
-        <div className="manage-stats">
-          <div className="manage-stat-chip">
-            <span className="manage-stat-value">{items.length}</span>
-            <span className="manage-stat-label">Salvos</span>
-          </div>
-          <div className="manage-stat-chip">
-            <span className="manage-stat-value">
-              {countByStatus("Jogando")}
+    <section className="min-h-[100dvh] bg-[#09090b]">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+        <div className="mb-8 flex flex-col justify-between gap-6 border-b border-zinc-800/80 pb-8 lg:flex-row lg:items-end">
+          <div className="flex flex-col gap-2">
+            <span className="font-mono text-xs uppercase tracking-widest text-[#cf7d3e]">
+              Biblioteca Pessoal
             </span>
-            <span className="manage-stat-label">Jogando</span>
+            <h1 className="text-3xl font-semibold tracking-tighter leading-none text-zinc-100 sm:text-4xl">
+              Minha Lista de Jogos
+            </h1>
+            <p className="text-sm text-zinc-400">
+              Conectado como{" "}
+              <strong className="font-medium text-zinc-200">{user.name}</strong>{" "}
+              <span className="font-mono text-xs text-zinc-500">
+                ({user.email})
+              </span>
+            </p>
           </div>
-          <div className="manage-stat-chip">
-            <span className="manage-stat-value">
-              {countByStatus("Zerado")}
-            </span>
-            <span className="manage-stat-label">Zerados</span>
+
+          <div className="grid grid-cols-3 gap-3">
+            <div className="rounded-lg border border-zinc-800/80 bg-zinc-900/40 px-4 py-3">
+              <span className="block font-mono text-xl font-semibold text-zinc-100">
+                {String(items.length).padStart(2, "0")}
+              </span>
+              <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+                Salvos
+              </span>
+            </div>
+            <div className="rounded-lg border border-zinc-800/80 bg-zinc-900/40 px-4 py-3">
+              <span className="block font-mono text-xl font-semibold text-zinc-100">
+                {String(countByStatus("Jogando")).padStart(2, "0")}
+              </span>
+              <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+                Jogando
+              </span>
+            </div>
+            <div className="rounded-lg border border-zinc-800/80 bg-zinc-900/40 px-4 py-3">
+              <span className="block font-mono text-xl font-semibold text-zinc-100">
+                {String(countByStatus("Zerado")).padStart(2, "0")}
+              </span>
+              <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+                Zerados
+              </span>
+            </div>
           </div>
         </div>
-      </div>
 
-      {feedbackError && (
-        <div className="auth-alert auth-alert-error" role="alert">
-          {feedbackError}
-        </div>
-      )}
-
-      <div
-        className="categories"
-        role="tablist"
-        aria-label="Filtrar lista por status"
-      >
-        {(["Todos", ...WISHLIST_STATUSES] as const).map((filter) => (
-          <button
-            key={filter}
-            type="button"
-            role="tab"
-            aria-selected={selectedFilter === filter}
-            onClick={() => setSelectedFilter(filter)}
-            className={`category-pill ${
-              selectedFilter === filter ? "active" : ""
-            }`}
+        {feedbackError && (
+          <div
+            className="mb-6 flex items-center gap-2.5 rounded-lg border border-red-500/35 bg-red-950/25 p-3.5 text-sm text-red-200"
+            role="alert"
           >
-            {filter}
-          </button>
-        ))}
-      </div>
+            <WarningCircle
+              size={18}
+              weight="regular"
+              className="shrink-0 text-red-400"
+              aria-hidden="true"
+            />
+            <span>{feedbackError}</span>
+          </div>
+        )}
 
-      {filteredItems.length === 0 ? (
-        <div className="empty-state">
-          <p>
-            {items.length === 0
-              ? "Sua lista está vazia. Salve títulos pelo catálogo para organizar o que deseja jogar."
-              : `Nenhum jogo marcado como "${selectedFilter}".`}
-          </p>
-          <Link href="/" className="btn btn-primary active:scale-[0.98]">
-            Explorar catálogo
-          </Link>
-        </div>
-      ) : (
-        <div className="games-grid">
-          {filteredItems.map((item) => {
-            const isPending = pendingIds.includes(item.gameId);
-            const isCatalogGame = item.gameId < 1000000;
-
-            return (
-              <article key={item.gameId} className="game-card">
-                <div
-                  className="game-cover"
-                  style={{ background: item.coverGradient }}
+        <div className="mb-8 border-b border-zinc-800/80">
+          <div
+            className="no-scrollbar flex items-center gap-6 overflow-x-auto"
+            role="tablist"
+            aria-label="Filtrar lista por status"
+          >
+            {(["Todos", ...WISHLIST_STATUSES] as const).map((filter) => {
+              const isActive = selectedFilter === filter;
+              return (
+                <button
+                  key={filter}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setSelectedFilter(filter)}
+                  className={`relative shrink-0 py-3.5 text-sm font-medium transition-colors active:scale-[0.98] ${
+                    isActive
+                      ? "text-zinc-100"
+                      : "text-zinc-400 hover:text-zinc-200"
+                  }`}
                 >
-                  {item.backgroundImage && (
-                    <Image
-                      src={item.backgroundImage}
-                      alt={item.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 300px"
-                      className="game-cover-image"
+                  <span>{filter}</span>
+                  {isActive && (
+                    <motion.span
+                      layoutId="manage-filter-underline"
+                      transition={{
+                        type: "spring",
+                        stiffness: 100,
+                        damping: 20,
+                      }}
+                      className="absolute inset-x-0 bottom-0 h-0.5 bg-[#cf7d3e]"
                     />
                   )}
-                  <div className="game-cover-overlay" aria-hidden="true" />
-                  <div className="cover-top">
-                    <span className="tag-badge">{item.status}</span>
-                    <span className="rating-badge">★ {item.rating}</span>
-                  </div>
-                  <div className="cover-title-art">{item.title}</div>
-                </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
-                <div className="game-info">
-                  <div>
-                    <div className="game-meta">{item.genre}</div>
-                    <h2 className="game-title">{item.title}</h2>
-                    <div className="platforms">
-                      {item.platforms.map((platform) => (
-                        <span key={platform} className="platform-chip">
-                          {platform}
+        {filteredItems.length === 0 ? (
+          <div className="flex flex-col items-center justify-center gap-4 rounded-xl border border-zinc-800/80 bg-zinc-900/30 px-6 py-16 text-center">
+            <GameController
+              size={32}
+              weight="regular"
+              className="text-zinc-500"
+              aria-hidden="true"
+            />
+            <p className="max-w-md text-sm text-zinc-300">
+              {items.length === 0
+                ? "Sua biblioteca está vazia. Salve títulos pelo catálogo para organizar o que deseja jogar."
+                : `Nenhum jogo marcado como "${selectedFilter}".`}
+            </p>
+            <Link
+              href="/"
+              className="inline-flex h-9 items-center rounded-lg bg-[#cf7d3e] px-4 text-sm font-semibold text-zinc-950 transition-colors hover:bg-[#be6e31] active:scale-[0.98]"
+            >
+              Explorar catálogo
+            </Link>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+            {filteredItems.map((item) => {
+              const isPending = pendingIds.includes(item.gameId);
+              const isCatalogGame = item.gameId < 1000000;
+
+              return (
+                <article
+                  key={item.gameId}
+                  className="group flex flex-col justify-between gap-4 border-t border-zinc-800/80 pt-5"
+                >
+                  <div className="flex flex-col gap-3.5">
+                    <div
+                      className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-zinc-800/80 bg-zinc-900"
+                      style={{ background: item.coverGradient }}
+                    >
+                      {item.backgroundImage && (
+                        <Image
+                          src={item.backgroundImage}
+                          alt={item.title}
+                          fill
+                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                          className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                        />
+                      )}
+                      <div
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090b]/80 via-transparent to-transparent"
+                        aria-hidden="true"
+                      />
+                      <div className="absolute left-3 top-3 right-3 flex items-center justify-between gap-2">
+                        <span className="rounded bg-zinc-950/85 px-2 py-0.5 text-[11px] font-medium text-zinc-200 backdrop-blur-sm">
+                          {item.status}
                         </span>
-                      ))}
+                        <span className="inline-flex items-center gap-1 rounded bg-zinc-950/85 px-2 py-0.5 font-mono text-[11px] font-medium text-zinc-100 backdrop-blur-sm">
+                          <Star
+                            size={12}
+                            weight="fill"
+                            className="text-[#cf7d3e]"
+                            aria-hidden="true"
+                          />
+                          <span>{item.rating}</span>
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col gap-2">
+                      <span className="truncate font-mono text-[11px] uppercase tracking-wider text-zinc-400">
+                        {item.genre}
+                      </span>
+                      <h2 className="line-clamp-1 text-lg font-semibold tracking-tight text-zinc-100">
+                        {item.title}
+                      </h2>
+                      <div className="flex flex-wrap gap-1.5">
+                        {item.platforms.slice(0, 3).map((platform) => (
+                          <span
+                            key={platform}
+                            className="rounded border border-zinc-800/90 bg-zinc-900/60 px-2 py-0.5 font-mono text-[11px] text-zinc-400"
+                          >
+                            {platform}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   </div>
 
-                  <div className="manage-card-controls">
-                    <div className="form-field gap-2">
+                  <div className="flex flex-col gap-3 border-t border-zinc-800/80 pt-3.5">
+                    <div className="flex flex-col gap-2">
                       <label
                         htmlFor={`status-${item.gameId}`}
-                        className="form-label"
+                        className="font-mono text-[11px] uppercase tracking-wider text-zinc-400"
                       >
                         Progresso
                       </label>
                       <select
                         id={`status-${item.gameId}`}
-                        className="manage-status-select"
+                        className="h-9 w-full rounded-lg border border-zinc-800 bg-zinc-900/70 px-3 text-sm text-zinc-100 outline-none focus:border-[#cf7d3e] disabled:opacity-60"
                         value={item.status}
                         disabled={isPending}
                         onChange={(e) =>
@@ -198,26 +281,28 @@ export function ManageWishlistClient({
                       </select>
                     </div>
 
-                    <div className="manage-card-buttons">
+                    <div className="flex items-center justify-between gap-2">
                       {isCatalogGame ? (
                         <Link
                           href={`/jogos/${item.gameId}`}
-                          className="btn btn-outline active:scale-[0.98]"
+                          className="inline-flex h-8 items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-900/70 px-3 text-xs font-medium text-zinc-200 transition-colors hover:border-zinc-700 hover:bg-zinc-900 active:scale-[0.98]"
                         >
-                          Detalhes
+                          <span>Detalhes</span>
+                          <ArrowRight size={13} weight="regular" aria-hidden="true" />
                         </Link>
                       ) : (
                         <Link
                           href={`/buscar?q=${encodeURIComponent(item.title)}`}
-                          className="btn btn-outline active:scale-[0.98]"
+                          className="inline-flex h-8 items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-900/70 px-3 text-xs font-medium text-zinc-200 transition-colors hover:border-zinc-700 hover:bg-zinc-900 active:scale-[0.98]"
                         >
-                          Buscar
+                          <span>Buscar</span>
+                          <ArrowRight size={13} weight="regular" aria-hidden="true" />
                         </Link>
                       )}
 
                       <button
                         type="button"
-                        className="btn btn-danger-outline active:scale-[0.98]"
+                        className="inline-flex h-8 items-center rounded-md border border-red-500/35 bg-red-950/20 px-3 text-xs font-medium text-red-200 transition-colors hover:bg-red-950/40 active:scale-[0.98] disabled:opacity-60"
                         disabled={isPending}
                         onClick={() => void handleRemove(item.gameId)}
                       >
@@ -225,12 +310,12 @@ export function ManageWishlistClient({
                       </button>
                     </div>
                   </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      )}
+                </article>
+              );
+            })}
+          </div>
+        )}
+      </div>
     </section>
   );
 }

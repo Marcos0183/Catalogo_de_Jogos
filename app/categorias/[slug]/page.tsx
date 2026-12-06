@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { GameCard } from "@/components/GameCard";
+import { GamesEditorialGrid } from "@/components/GamesEditorialGrid";
 import { CATEGORY_SLUGS, fetchRawgGames } from "@/lib/rawg";
 
 interface CategoriaPageProps {
@@ -32,39 +32,68 @@ async function CategoriaContent({
 
   return (
     <>
-      <div className="categories" style={{ marginBottom: "24px" }}>
-        {Object.entries(CATEGORY_SLUGS).map(([key, label]) => (
-          <Link
-            key={key}
-            href={`/categorias/${key}`}
-            className={`category-pill ${key === slug ? "active" : ""}`}
-            style={{ textDecoration: "none" }}
-          >
-            {label}
-          </Link>
-        ))}
+      <div className="mb-8 border-b border-zinc-800/80">
+        <div className="no-scrollbar flex items-center gap-6 overflow-x-auto">
+          {Object.entries(CATEGORY_SLUGS).map(([key, label]) => {
+            const isActive = key === slug;
+            return (
+              <Link
+                key={key}
+                href={`/categorias/${key}`}
+                className={`relative shrink-0 py-3.5 text-sm font-medium transition-colors ${
+                  isActive
+                    ? "text-zinc-100"
+                    : "text-zinc-400 hover:text-zinc-200"
+                }`}
+              >
+                <span>{label}</span>
+                {isActive && (
+                  <span className="absolute inset-x-0 bottom-0 h-0.5 bg-[#cf7d3e]" />
+                )}
+              </Link>
+            );
+          })}
+        </div>
       </div>
 
-      <div className="section-header">
-        <h2>Categoria: {categoryName}</h2>
-        <span>{totalCount.toLocaleString("pt-BR")} títulos</span>
+      <div className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+        <div>
+          <span className="font-mono text-xs uppercase tracking-widest text-zinc-500">
+            Gênero / Curadoria
+          </span>
+          <h1 className="mt-1 text-3xl font-semibold tracking-tighter leading-none text-zinc-100 sm:text-4xl">
+            {categoryName}
+          </h1>
+        </div>
+        <span className="font-mono text-xs text-zinc-400">
+          {totalCount.toLocaleString("pt-BR")} TÍTULOS
+        </span>
       </div>
 
-      <div className="games-grid">
-        {games.map((game) => (
-          <GameCard key={game.id} game={game} />
-        ))}
-      </div>
+      <GamesEditorialGrid games={games} />
     </>
   );
 }
 
 export default function CategoriaPage({ params }: CategoriaPageProps) {
   return (
-    <section className="container" style={{ padding: "32px 20px" }}>
-      <Suspense fallback={<p>Carregando categoria...</p>}>
-        <CategoriaContent params={params} />
-      </Suspense>
+    <section className="min-h-[100dvh] bg-[#09090b]">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+        <Suspense
+          fallback={
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {Array.from({ length: 6 }).map((_, idx) => (
+                <div
+                  key={idx}
+                  className="editorial-skeleton aspect-[4/3] w-full rounded-lg"
+                />
+              ))}
+            </div>
+          }
+        >
+          <CategoriaContent params={params} />
+        </Suspense>
+      </div>
     </section>
   );
 }
