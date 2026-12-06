@@ -18,6 +18,9 @@ export function Navbar() {
           <li>
             <Link href="/gerenciar">Gerenciar</Link>
           </li>
+          <li>
+            <Link href="/categorias/rpg">Categorias</Link>
+          </li>
         </ul>
 
         <div className="nav-actions">
