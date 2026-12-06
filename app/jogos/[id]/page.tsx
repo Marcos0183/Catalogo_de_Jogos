@@ -2,6 +2,8 @@ import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { WishlistButton } from "@/components/WishlistButton";
+import type { Game } from "@/lib/data";
 import { fetchRawgGameById } from "@/lib/rawg";
 
 interface JogoDetalhesProps {
@@ -20,11 +22,40 @@ async function GameDetailsContent({
     notFound();
   }
 
+  const wishlistGame: Game = {
+    id: game.id,
+    title: game.title,
+    genre: game.genre,
+    tag: game.metacritic && game.metacritic >= 85 ? "Aclamado" : "Catálogo",
+    rating: game.rating,
+    platforms: game.platforms,
+    price: game.metacritic ? `Metacritic ${game.metacritic}` : "Catálogo",
+    isFree: false,
+    coverGradient: "linear-gradient(135deg, #312e81, #701a75)",
+    backgroundImage: game.backgroundImage,
+    released: game.released,
+  };
+
   return (
     <article style={{ display: "grid", gap: "28px" }}>
-      <Link href="/" className="btn btn-outline" style={{ width: "fit-content" }}>
-        ← Voltar ao catálogo
-      </Link>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          flexWrap: "wrap",
+          gap: "12px",
+        }}
+      >
+        <Link href="/" className="btn btn-outline" style={{ width: "fit-content" }}>
+          ← Voltar ao catálogo
+        </Link>
+        <WishlistButton
+          game={wishlistGame}
+          addLabel="+ Lista de Desejos"
+          savedLabel="Na Lista de Desejos"
+        />
+      </div>
 
       {game.backgroundImage && (
         <div

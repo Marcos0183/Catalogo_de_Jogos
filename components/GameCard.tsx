@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
 import type { Game } from "@/lib/data";
+import { WishlistButton } from "./WishlistButton";
 
 interface GameCardProps {
   game: Game;
@@ -54,9 +55,12 @@ export function GameCard({ game }: GameCardProps) {
           <span className={`price ${game.isFree ? "free" : ""}`}>
             {game.price}
           </span>
-          <Link href={`/jogos/${game.id}`} className="btn btn-outline">
-            Detalhes
-          </Link>
+          <div className="game-footer-actions">
+            <WishlistButton game={game} variant="compact" />
+            <Link href={`/jogos/${game.id}`} className="btn btn-outline">
+              Detalhes
+            </Link>
+          </div>
         </div>
       </div>
     </article>

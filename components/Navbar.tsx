@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NavbarAuth } from "./NavbarAuth";
 
 export function Navbar() {
   return (
@@ -33,9 +34,7 @@ export function Navbar() {
               aria-label="Buscar jogos"
             />
           </form>
-          <Link href="/login" className="btn btn-primary">
-            Entrar
-          </Link>
+          <NavbarAuth />
         </div>
       </div>
     </header>
