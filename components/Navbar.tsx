@@ -10,19 +10,13 @@ export function Navbar() {
 
         <ul className="nav-links">
           <li>
-            <Link href="/">
-              Início
-            </Link>
-            <li>
-              <Link href="/buscar">
-                Buscar
-              </Link>
-            </li>
-            <li>
-              <Link href="/gerenciar">
-                Gerenciar
-              </Link>
-            </li>
+            <Link href="/">Início</Link>
+          </li>
+          <li>
+            <Link href="/buscar">Buscar</Link>
+          </li>
+          <li>
+            <Link href="/gerenciar">Gerenciar</Link>
           </li>
         </ul>
 
