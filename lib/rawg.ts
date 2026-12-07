@@ -1,4 +1,3 @@
-import { applyOwnerStack } from "next/dist/server/dynamic-rendering-utils";
 import type { Game } from "./data";
 
 const RAWG_BASE_URL = "https://api.rawg.io/api/games";
