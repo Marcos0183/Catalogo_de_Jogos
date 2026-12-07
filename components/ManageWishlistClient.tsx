@@ -3,13 +3,16 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useFormStatus } from "react-dom";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
   GameController,
+  Plus,
   Star,
   WarningCircle,
 } from "@phosphor-icons/react";
+import { addCustomWishlistGameAction } from "@/app/actions/wishlist";
 import type { AuthUser } from "@/lib/auth";
 import {
   WISHLIST_STATUSES,
@@ -23,6 +26,19 @@ interface ManageWishlistClientProps {
   initialItems: WishlistGame[];
 }
 
+function SubmitCustomGameButton() {
+  const { pending } = useFormStatus();
+  return (
+    <button
+      type="submit"
+      disabled={pending}
+      className="inline-flex h-9 items-center justify-center rounded-lg bg-[#cf7d3e] px-4 text-sm font-semibold text-zinc-950 transition-colors hover:bg-[#be6e31] disabled:opacity-60"
+    >
+      {pending ? "Salvando..." : "Salvar jogo"}
+    </button>
+  );
+}
+
 export function ManageWishlistClient({
   user,
   initialItems,
@@ -31,6 +47,7 @@ export function ManageWishlistClient({
     items: contextItems,
     isLoadingAuth,
     pendingIds,
+    refreshWishlist,
     updateStatus,
     removeFromWishlist,
   } = useWishlist();
@@ -39,6 +56,7 @@ export function ManageWishlistClient({
     "Todos" | WishlistStatus
   >("Todos");
   const [feedbackError, setFeedbackError] = useState<string | null>(null);
+  const [isCreateOpen, setIsCreateOpen] = useState(false);
 
   const items = isLoadingAuth ? initialItems : contextItems;
 
@@ -49,6 +67,17 @@ export function ManageWishlistClient({
 
   const countByStatus = (status: WishlistStatus) =>
     items.filter((item) => item.status === status).length;
+
+  async function handleCreateCustomGame(formData: FormData) {
+    setFeedbackError(null);
+    const result = await addCustomWishlistGameAction(formData);
+    if (!result.success) {
+      setFeedbackError(result.message);
+      return;
+    }
+    await refreshWishlist();
+    setIsCreateOpen(false);
+  }
 
   async function handleStatusChange(gameId: number, status: WishlistStatus) {
     setFeedbackError(null);
@@ -136,6 +165,85 @@ export function ManageWishlistClient({
             <span>{feedbackError}</span>
           </div>
         )}
+
+        <div className="mb-6">
+          <button
+            type="button"
+            onClick={() => setIsCreateOpen((prev) => !prev)}
+            className="inline-flex h-9 items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900/70 px-4 text-sm font-medium text-zinc-100 transition-colors hover:border-[#cf7d3e]"
+          >
+            <Plus size={16} weight="bold" aria-hidden="true" />
+            <span>
+              {isCreateOpen ? "Fechar formulário" : "Adicionar jogo manual"}
+            </span>
+          </button>
+
+          {isCreateOpen && (
+            <form
+              action={handleCreateCustomGame}
+              className="mt-4 grid grid-cols-1 gap-4 rounded-xl border border-zinc-800/80 bg-zinc-900/40 p-5 sm:grid-cols-2 lg:grid-cols-5 lg:items-end"
+            >
+              <div className="flex flex-col gap-1.5 lg:col-span-2">
+                <label
+                  htmlFor="custom-title"
+                  className="font-mono text-[11px] uppercase tracking-wider text-zinc-400"
+                >
+                  Título do jogo *
+                </label>
+                <input
+                  id="custom-title"
+                  name="title"
+                  type="text"
+                  required
+                  minLength={2}
+                  maxLength={140}
+                  placeholder="Ex: Chrono Trigger"
+                  className="h-9 rounded-lg border border-zinc-800 bg-zinc-950/70 px-3 text-sm text-zinc-100 outline-none focus:border-[#cf7d3e]"
+                />
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="custom-genre"
+                  className="font-mono text-[11px] uppercase tracking-wider text-zinc-400"
+                >
+                  Gênero
+                </label>
+                <input
+                  id="custom-genre"
+                  name="genre"
+                  type="text"
+                  placeholder="Ex: RPG"
+                  className="h-9 rounded-lg border border-zinc-800 bg-zinc-950/70 px-3 text-sm text-zinc-100 outline-none focus:border-[#cf7d3e]"
+                />
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="custom-status"
+                  className="font-mono text-[11px] uppercase tracking-wider text-zinc-400"
+                >
+                  Status
+                </label>
+                <select
+                  id="custom-status"
+                  name="status"
+                  defaultValue="Quero jogar"
+                  className="h-9 rounded-lg border border-zinc-800 bg-zinc-950/70 px-3 text-sm text-zinc-100 outline-none focus:border-[#cf7d3e]"
+                >
+                  {WISHLIST_STATUSES.map((st) => (
+                    <option key={st} value={st}>
+                      {st}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <input type="hidden" name="platform" value="PC" />
+              <SubmitCustomGameButton />
+            </form>
+          )}
+        </div>
 
         <div className="mb-8 border-b border-zinc-800/80">
           <div
