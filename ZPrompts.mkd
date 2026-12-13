@@ -1,0 +1,61 @@
+# Prompts
+
+### 1 - IA(Gemini - Modelo: 4 Neon/análise mais profunda):
+
+ Estou fazendo um trabalho acadêmico, de programação utilizado, css, html e JavaScrit(com as bibliotecas react, react-dom e babel). A ideia é fazer um página web como um catálogo de jogos virtuais. Faça apenas a página inicial, sem funcionalidades. Separe as partes do código, como se fossem commits e se achar necessário, divida em arquivos diferentes, indique quais partes do código devem ir para quais pastas ou arquivos
+
+
+### 2 - IA(Gemini - Modelo: 4 Neon/análise mais profunda):
+
+não está aparecendo nada, mesmo depois de cada código estar nos seus respectivos arquivos
+
+**Imagem Anexada:**
+![](./imagens/image_54c62f.png)
+
+### 3 - IA(Gemini - Modelo: 4 Neon/análise mais profunda):
+
+estou com uma página web feito com o Next.js, está com poucas coisas implementadas. Essa página pretende ter um sistema de cadastro de usuários e login, como também irá guardar as informações desses usuários, como a lista de desejos. Quero utilizar o Supabase, porém não faço ideia de como usá-lo e implementa-lo no meu código. Até agora, em relação ao banco de dados Supabase eu so tenho um arquivo .env.example com esse trecho de código NEXT_PUBLIC_SUPABASE_URL=url_supabase
+NEXT_PUBLIC_SUPABASE_ANON_KEY=anon_supabase
+
+ IGDB / Twitch (sem NEXT_PUBLIC_ para ficar só no servidor)
+TWITCH_CLIENT_ID=client_id_da_twitch
+TWITCH_CLIENT_SECRET=client_secret_da_twitch. Me ensine a implementar o banco de dados Supabase
+
+### 4 - IA(Gemini - Modelo: 4 Neon/análise mais profunda):
+
+faça uma pequena correção na tabela  lista de desejos. A API utilizada para jogos é a https://rawg.io/apidocs
+
+### 5 - IA(Gemini - Modelo: 4 Neon/análise mais profunda):
+
+eu gostaria de fazer um teste rápido, se a conexão está funcionando com o banco de dados, como faço. Atenção: Ainda não tenho implementado o cadastro, login e lista de desejos, so quero tentar cadastrar um usuário sem ter o código, apenas como teste
+
+### 6 - IA(Gemini - Modelo: 4 Neon/análise mais profunda):
+
+mesmo criando a pasta api dentro de da pasta App, e dentro de api, criando a pasta teste com o arquivo route.ts e rodando o código com o npm run dev e no navegadir colocando o link para a página, a página não está sendo encontrada. No terminal aparece a seguinte mensagem ⨯ Error: Your project's URL and Key are required to create a Supabase client!
+
+Check your Supabase project's API settings to find these values
+
+https://supabase.com/dashboard/project/_/settings/api
+    at <unknown> (https://supabase.com/dashboard/project/_/settings/api)
+    at createClient (src\utils\supabase\server.ts:7:28)
+    at async GET (app\api\teste\route.ts:5:20)
+   5 |   const cookieStore = await cookies()
+   6 |
+>  7 |   return createServerClient(
+     |                            ^
+   8 |     process.env.NEXT_PUBLIC_SUPABASE_URL!,
+   9 |     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+  10 |     {
+ GET /api/teste 500 in 385ms (next.js: 87ms, application-code: 298ms)
+
+ ### 7 - Antigravity(Modelo: Gemini/4 Hidrogen Extra High):
+
+ no arquivo CatalogPage, junta todos os componentes criados até agora e cria Página principal do site, quero que implemente nesse arquivo(CatalogPage) a api e25dcebce88948d09a2c10085c634475. Crie o código da api como uma função em um arquivo separado para ser usado pela CatalogPage. Implemente também uma rolagem infinita na CatalogPage
+
+ ### 8 - Antigravity(Modelo: Gemini/4 Hidrogen Extra High):
+
+ Acabei de perceber que foi feito o sitema de pequisa na Home Page, e a página é reconstruida na parte de catálogo de jogos. Quero que retire esse funcionamento, pois terá uma página específica para essa funcionalidade de pesquisa. A parte de catálogo na home page não será modificada por nada, somente terá a funcionalidade de infinite scrolling, mostrando apenas os jogos por categoria, como já esta implementado.
+
+ ### 9 - Antigravity(Modelo: Gemini/4 Hidrogen Extra High):
+
+Na página de Lista de Desejos, existe três categorias que os jogos podem assumir que são impostas pelo próprio usuário, são elas quero jogar, jogando, zerado. Coloque mais uma categoria, a platinado.
