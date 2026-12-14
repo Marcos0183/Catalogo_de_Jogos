@@ -1,0 +1,7 @@
+# Prompts
+
+### 1 - Antigravity(Modelo: Gemini 4 Hydrogen Medium):
+
+corrija o codigo, mesclando com essa versao
+
+**Arquivo Anexado:** `Catalogo_de_Jogos-3c16be432f2053f9e2c4ec58d1253c7b96e3eb1b.zip`
