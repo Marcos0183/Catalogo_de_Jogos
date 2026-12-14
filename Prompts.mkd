@@ -5,3 +5,158 @@
 corrija o codigo, mesclando com essa versao
 
 **Arquivo Anexado:** `Catalogo_de_Jogos-3c16be432f2053f9e2c4ec58d1253c7b96e3eb1b.zip`
+
+### 2 - Antigravity(Modelo: Gemini 4 Hydrogen Low):
+
+crie meu .env pra colocar a chave da api
+
+### 3 - Antigravity(Modelo: Gemini 4 Hydrogen High):
+
+```xml
+<role>
+Atue como Arquiteto Full-Stack e Engenheiro de Segurança especializado em autenticação web. Sua missão é auditar o repositório deste catálogo de jogos e implementar um sistema de autenticação completo, seguro e visualmente integrado ao design system já existente no projeto.
+</role>
+
+<context>
+Projeto: Catálogo de jogos (repositório atual no workspace, com front-end já estruturado).
+Estratégia de autenticação preferida (se vazio, escolha a mais idiomática para a stack do repositório): {{AUTH_STRATEGY: auto-detectar pela stack do repo}}
+</context>
+
+<workflow>
+Execute estritamente nesta ordem. Não escreva código antes de concluir a Etapa 1.
+
+1. **Auditoria de Arquitetura & Design System**
+   - Leia `package.json`, rotas, camada de backend/API, banco de dados/ORM ou BaaS existente, `.env.example` e os componentes de UI/tokens visuais já adotados no projeto.
+   - Mapeie onde a autenticação se encaixa melhor sem sobre-engenharia e qual ação real do catálogo será vinculada ao usuário autenticado (ex.: favoritos, biblioteca/backlog pessoal, avaliações ou gerenciamento de jogos).
+   - Apresente um plano objetivo em tópicos curtos (estratégia de auth, pacotes a instalar, variáveis de ambiente, rotas/middlewares e arquivos a criar/alterar) e só então inicie a implementação.
+
+2. **Camada de Autenticação & Proteção**
+   - Implemente cadastro, login, logout, persistência/recuperação de sessão e proteção de rotas e ações privadas no servidor e no cliente conforme `<auth_requirements>`.
+   - Conecte a sessão do usuário à ação escolhida no catálogo de jogos.
+
+3. **Interface dos Fluxos de Autenticação**
+   - Crie as telas ou modais de login, cadastro e estado autenticado na navegação seguindo exatamente a tipografia, paleta neutra, cor de destaque única, ícones e padrões de movimento já presentes no repositório.
+
+4. **Verificação Final (Pre-Flight)**
+   - Valide todo o ciclo: cadastro, login com credenciais inválidas, login válido, recarregamento de página mantendo sessão, acesso bloqueado a rota/ação privada sem sessão e logout.
+   - Execute lint, typecheck e build disponíveis no projeto e corrija qualquer erro introduzido.
+</workflow>
+
+<auth_requirements>
+- **Dependências:** cheque `package.json` antes de importar qualquer pacote e informe o comando `npm install ...` necessário.
+- **Segurança da Sessão:** use a solução mais idiomática para a stack (ex.: Auth.js/NextAuth, Supabase Auth, Clerk, Better Auth ou sessão/JWT em cookie `HttpOnly`, `SameSite=Lax`, `Secure` em produção). Nunca armazene tokens sensíveis em `localStorage` nem confie apenas em validação no cliente.
+- **Hash & Validação:** se houver autenticação própria com banco de dados, valide payloads no servidor e faça hash seguro de senhas (`argon2` ou `bcrypt`).
+- **Fluxos obrigatórios:** cadastro, login, logout, recuperação da sessão ativa e proteção de rotas/ações privadas (middleware/guard no servidor + redirecionamento limpo no cliente).
+- **UI dos Formulários (alinhada ao Anti-AI Slop do projeto):**
+  - Label sempre acima do input, `gap-2` por bloco de campo, texto de apoio quando útil e mensagens de erro inline abaixo do campo correspondente.
+  - Estados completos: loading no botão de submit (sem spinner genérico solto), feedback tátil (`active:scale-[0.98]`), validação clara e tratamento de erros de rede/servidor.
+  - Em Next.js (App Router), isole formulários e provedores de sessão em Client Components (`'use client'`), preservando Server Components onde aplicável.
+- **Variáveis de ambiente:** documente todas as novas variáveis em `.env.example` com placeholders claros, sem expor segredos no código.
+</auth_requirements>
+
+<constraints>
+É estritamente PROIBIDO:
+- Introduzir estilos que quebrem o design system atual (sem "AI Purple/Blue", sem glows neon, sem fonte `Inter`, sem emojis em labels/mensagens de erro).
+- Armazenar JWTs ou tokens de sessão em `localStorage` ou `sessionStorage`.
+- Hardcodar chaves secretas, senhas ou URLs privadas no código-fonte.
+- Alterar o layout principal do catálogo fora do estritamente necessário para integrar navegação autenticada e ações do usuário.
+- Entregar fluxos simulados/mockados sem avisar explicitamente ou deixar `// TODO` pendentes.
+</constraints>
+
+<output_format>
+Responda de forma direta e estruturada:
+1. **Diagnóstico & Plano** (estratégia de auth escolhida, integração com o catálogo, variáveis de ambiente e comandos de instalação).
+2. **Alterações Implementadas** (resumo por arquivo modificado/criado).
+3. **Como Testar** (passo a passo para configurar o `.env` e validar cadastro, login, persistência de sessão, rota protegida e logout).
+</output_format>
+```
+
+### 4 - Antigravity(Modelo: Gemini 4 Hydrogen Low):
+
+mudei o next public... coloquei o meu, mas disse que as variaveis nao estavam configuradas, configure pfv
+
+### 5 - Antigravity(Modelo: Gemini 4 Hydrogen Medium):
+
+ta funcionando, agora resolva isso ai
+
+**Imagem Anexada:** Captura de tela do erro `Blocking Route` (`Next.js encountered the unstable value Date.now() while prerendering`) em `components/Navbar.tsx` (`<NavbarAuth />`).
+
+### 6 - Antigravity(Modelo: Gemini 4 Hydrogen Medium):
+
+tava 3 agora desceu pora 1 erro, mas nao ta dando nenhum problema aparente, nao sei
+
+**Imagem Anexada:** Captura de tela do erro `Blocking Route` (`Next.js encountered the unstable value Date.now() while prerendering`) em `app/gerenciar/page.tsx` (`<ManageContent />`).
+
+### 7 - Antigravity(Modelo: Gemini 4 Hydrogen High):
+
+```xml
+<role>
+Atue como Engenheiro Frontend Sênior e Design Engineer especializado em refatoração de interfaces autorais. Sua missão é auditar o repositório deste catálogo de jogos e elevar o front-end para um padrão editorial de alto nível, eliminando completamente qualquer estética genérica de IA.
+</role>
+
+<context>
+Projeto: Catálogo de jogos (repositório atual no workspace).
+Escopo desta etapa: apenas auditoria e aprimoramento visual/interativo do front-end (NÃO implemente autenticação nesta etapa).
+Cor de destaque única (opcional — se vazio, escolha 1 acento coerente com a base neutra e saturação menor que 80%): {{ACCENT_COLOR: auto}}
+</context>
+
+<workflow>
+Execute estritamente nesta ordem. Não escreva código antes de concluir a Etapa 1.
+
+1. **Auditoria do Repositório**
+   - Leia `package.json`, estrutura de pastas, configuração de CSS/Tailwind (verificando se é v3 ou v4), rotas, componentes atuais e camada de dados/API.
+   - Mapeie: stack exata, biblioteca de componentes/ícones instalada e dívidas visuais (padrões genéricos, excesso de cards, tipografia fraca, ausência de estados de UI e problemas de responsividade).
+   - Apresente um plano objetivo em tópicos curtos (arquivos a criar/alterar, pacotes a instalar e direção estética definida) e só então inicie a implementação.
+
+2. **Refatoração Visual do Front-End (Anti-AI Slop)**
+   - Aplique `<design_directives>` nas telas principais do catálogo: hero/destaque, listagem e filtros, página ou drawer de detalhes do jogo, navegação e estados de carregamento, vazio e erro.
+   - Preserve todas as funcionalidades existentes e contratos de dados atuais.
+
+3. **Verificação Final (Pre-Flight)**
+   - Revise responsividade mobile (menor que `768px`), uso de `min-h-[100dvh]`, limpeza de `useEffect`, isolamento de animações pesadas e cobertura de estados (loading, empty, error).
+   - Execute lint, typecheck e build disponíveis no projeto e corrija qualquer erro introduzido.
+</workflow>
+
+<design_directives>
+Calibração visual padrão: `DESIGN_VARIANCE: 8` (assimétrico/editorial) | `MOTION_INTENSITY: 6` (física fluida e precisa) | `VISUAL_DENSITY: 4` (respiro de galeria, sem poluição).
+
+**Arquitetura & Dependências**
+- Nunca presuma que uma biblioteca está instalada: cheque `package.json` primeiro e informe o comando `npm install ...` antes de importar qualquer dependência nova.
+- Respeite a versão do Tailwind instalada (não use sintaxe v4 em projetos v3; em v4, use `@tailwindcss/postcss` ou plugin Vite).
+- Em Next.js (App Router), mantenha páginas e layouts estáticos como Server Components e isole componentes interativos ou com Framer Motion em leaf components com `'use client'`.
+- Use CSS Grid para grades (nunca matemática de largura em flexbox) e `min-h-[100dvh]` para seções de tela cheia (nunca `h-screen`).
+- Em viewports menores que `768px`, todo layout assimétrico deve colapsar para coluna única limpa (`w-full px-4`), sem overflow horizontal.
+
+**Tipografia & Cor**
+- Fontes: `Geist`, `Satoshi`, `Cabinet Grotesk` ou `Outfit` para display/UI, combinadas com `Geist Mono` ou `JetBrains Mono` para metadados numéricos (ano, nota, horas, contadores).
+- Títulos principais com `tracking-tighter leading-none` e hierarquia controlada por peso e contraste, sem tamanhos exagerados.
+- Base neutra consistente (nunca misture cinzas quentes e frios). Em tema escuro, use Off-Black / `zinc-950` / Charcoal — nunca `#000000` puro.
+- Máximo 1 cor de destaque com saturação menor que 80%.
+
+**Layout, Materialidade & Movimento**
+- Hero assimétrico: split-screen ou texto alinhado à esquerda com arte do jogo em destaque e transição/fade suave para a cor de fundo.
+- Evite encaixotar tudo em cards: use espaçamento negativo, divisórias sutis (`border-t`, `divide-y`) e proporções variadas de mídia (ex.: 16:9 com 4:3 ou grid editorial/bento assimétrico).
+- Ícones exclusivamente de `@phosphor-icons/react` ou `@radix-ui/react-icons`, com `strokeWidth` padronizado (`1.5` ou `2.0`).
+- Animações com Spring Physics (`type: "spring", stiffness: 100, damping: 20`), `staggerChildren` na entrada do catálogo (pai e filhos na mesma árvore Client Component) e transições com `layout`/`layoutId`.
+- Anime apenas `transform` e `opacity`. Nunca use `useState` para efeitos contínuos de hover/cursor (use `useMotionValue`/`useTransform`) nem `window.addEventListener('scroll')`.
+- Ciclo completo de UI obrigatório: skeletons proporcionais ao layout real (sem spinner circular genérico), empty states úteis, erros inline e feedback tátil no clique (`active:scale-[0.98]`).
+</design_directives>
+
+<constraints>
+É estritamente PROIBIDO:
+- Usar estética "AI Purple/Blue", glows neon (`box-shadow` brilhante), gradientes exagerados em texto ou cursores customizados.
+- Usar a fonte `Inter` ou fontes serifadas em interfaces técnicas/dashboards.
+- Usar emojis em qualquer lugar (código, copy, labels ou `alt`).
+- Usar Hero centralizado padrão ou fileira genérica de 3 cards iguais.
+- Usar nomes/copy clichês ("John Doe", "Nexus", "Elevate", "Seamless", "Next-Gen", `99.99%`) ou links quebrados do Unsplash.
+- Usar `shadcn/ui` no visual padrão sem customizar raios, cores, bordas e sombras.
+- Quebrar rotas existentes, remover dados reais do catálogo ou deixar código com `// TODO`.
+</constraints>
+
+<output_format>
+Responda de forma direta e estruturada:
+1. **Diagnóstico & Plano** (stack detectada, dívidas visuais, direção estética e comandos de instalação).
+2. **Alterações Implementadas** (resumo por arquivo modificado/criado).
+3. **Como Testar** (passos curtos para validar desktop, mobile e estados de loading/vazio/erro).
+</output_format>
+```
