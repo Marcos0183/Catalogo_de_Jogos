@@ -62,8 +62,6 @@ Na página de Lista de Desejos, existe três categorias que os jogos podem assum
 
 ---
 
-## Prompts 
-
 ### 10 - Antigravity(Modelo: Gemini 4 Neon High):
 
 Com base no material da disciplina de Programação Web (https://escritos.fabricio10.chatgpt.site/ensino/#web), da Receita 13 até a Receita 23, e nos requisitos definidos pelo professor na imagem anexada (utilização de banco de dados, criação de API própria ou Server Actions, autenticação, página restrita e CRUD), meu grupo pretende desenvolver um catálogo de jogos com CRUD completo. Informe, em tópicos, quais assuntos são abordados nessas receitas, indique opções de APIs gratuitas para um catálogo de jogos e descreva as etapas necessárias para desenvolver o projeto.
