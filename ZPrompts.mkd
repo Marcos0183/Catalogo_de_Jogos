@@ -59,3 +59,57 @@ https://supabase.com/dashboard/project/_/settings/api
  ### 9 - Antigravity(Modelo: Gemini/4 Hidrogen Extra High):
 
 Na página de Lista de Desejos, existe três categorias que os jogos podem assumir que são impostas pelo próprio usuário, são elas quero jogar, jogando, zerado. Coloque mais uma categoria, a platinado.
+
+---
+
+## Prompts 
+
+### 10 - Antigravity(Modelo: Gemini 4 Neon High):
+
+Com base no material da disciplina de Programação Web (https://escritos.fabricio10.chatgpt.site/ensino/#web), da Receita 13 até a Receita 23, e nos requisitos definidos pelo professor na imagem anexada (utilização de banco de dados, criação de API própria ou Server Actions, autenticação, página restrita e CRUD), meu grupo pretende desenvolver um catálogo de jogos com CRUD completo. Informe, em tópicos, quais assuntos são abordados nessas receitas, indique opções de APIs gratuitas para um catálogo de jogos e descreva as etapas necessárias para desenvolver o projeto.
+
+**Imagem Anexada:** Foto do quadro com os requisitos do projeto definidos pelo professor.
+
+### 11 - Antigravity(Modelo: Gemini 4 Neon High):
+
+Nosso grupo optou inicialmente por utilizar a API IGDB. Explique detalhadamente a 1ª etapa (planejamento, modelagem e arquitetura) para que eu possa elaborar um documento de especificação no Google Docs e facilitar o entendimento de todos os integrantes do grupo.
+
+### 12 - Antigravity(Modelo: Gemini 4 Neon High):
+
+Ficarei responsável pela 2ª etapa — Configuração do Projeto Next.js (Receita 13): criar o projeto com App Router, configurar o arquivo `.env.local` com as chaves do Supabase e da API externa e organizar a estrutura de pastas (`app/`, `components/`, `lib/`). Antes disso, removerei os arquivos do protótipo estático de exemplo. Qual nome de branch devo utilizar, como dividir o trabalho em commits seguindo padrões de mercado e qual é o passo a passo completo para executar essa etapa?
+
+### 13 - Antigravity(Modelo: Gemini 4 Neon High):
+
+Verifique se a criação e a configuração inicial do projeto Next.js na branch `chore/setup-nextjs` foram realizadas corretamente. Além disso, esclareça o erro do Git ao tentar adicionar `.env.example` (ignorado pelo `.gitignore`) e confirme qual arquivo de configuração do Next.js deve ser editado em um projeto TypeScript (`next.config.ts`).
+
+### 14 - Antigravity(Modelo: Gemini 4 Neon High):
+
+O Pull Request da branch `chore/setup-nextjs` para a `main` está apresentando conflitos de merge nos arquivos `index.html` e `js/homepage.js` do protótipo anterior. Desejo atualizar a `main` mantendo a estrutura Next.js da minha branch. Qual é o procedimento correto pelo terminal para resolver os conflitos e finalizar o envio?
+
+### 15 - Antigravity(Modelo: Gemini 4 Neon High):
+
+Analisando o código atual da branch `main`, quais etapas o grupo já concluiu, quais serão as próximas etapas e se o projeto está estruturado de acordo com as receitas da disciplina. Além disso, minha interface local em `localhost:3000` está carregando sem estilização enquanto a do meu colega funciona normalmente; identifique a causa do problema e informe como corrigi-lo.
+
+**Imagem Anexada:** Captura de tela da interface local carregando sem os estilos CSS aplicados.
+
+### 16 - Antigravity(Modelo: Gemini 4 Neon High):
+
+Analise o que já foi implementado na branch `main` (após a integração da API RAWG na página inicial) e o que ainda falta desenvolver. Esclareça onde devem ser configuradas as credenciais do Supabase e a chave da API RAWG (diferenciando `.env.local` e `.env.example` por questões de segurança) e forneça o passo a passo com o nome da branch para implementar o Bloco 1 (layout global, navegação com `<Link>`, carregamento inicial no servidor e página de busca `/buscar`).
+
+### 17 - Antigravity(Modelo: Gemini 4 Neon High):
+
+Em `components/CatalogPage.tsx`, remova os imports e as tags `<Navbar />`, `<Footer />`, `<div className="min-h-screen flex flex-col">` e `<main className="flex-1">`, retornando apenas um fragmento `<> ... </>` contendo `HeroBanner`, `CategoryBar` e a seção do catálogo. Em seguida, auxilie na correção do erro de tipagem em `initialGames` no arquivo `app/page.tsx`, adicione `<Navbar />` e `<Footer />` ao `app/layout.tsx`, corrija a estrutura da lista de links em `components/Navbar.tsx` e envie as alterações para o GitHub na branch `feat/layout-and-search`.
+
+### 18 - Antigravity(Modelo: Gemini 4 Carbon Medium / Gemini 4 Neon High):
+
+Após atualizar a branch `main`, informe o que ainda falta no projeto e forneça o passo a passo para a próxima etapa (Bloco 2 — Receita 21: rota dinâmica de detalhes `/jogos/[id]` e páginas estáticas por categoria `/categorias/[slug]` com `generateStaticParams`). Crie também o arquivo vazio `app/jogos/[id]/page.tsx` para que eu insira o código.
+
+### 19 - Antigravity(Modelo: Gemini 4 Neon High / Gemini 4 Carbon Medium):
+
+Após atualizar a branch `main` com o redesign do front-end, o projeto passou a apresentar erros no arquivo `components/CatalogPage.tsx`; verifique a causa e informe como corrigir. Em seguida, faça uma análise completa do código para verificar se ainda falta algum requisito das receitas ou do projeto.
+
+### 20 - Antigravity(Modelo: Gemini 4 Carbon Medium):
+
+Forneça o nome da branch e o passo a passo para realizar os ajustes pendentes no código (remoção do import não utilizado em `lib/rawg.ts` e implementação de Server Action com `"use server"` referente à Receita 20 na página `/gerenciar`) para envio via Pull Request. Em seguida, corrija os erros em `components/ManageWishlistClient.tsx` e conclua a integração do formulário de cadastro manual de jogos com a Server Action.
+
+
